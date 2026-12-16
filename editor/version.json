@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "release_tag": "editor-v0.1.0",
+  "published_at": "2026-12-16T14:21:31Z",
+  "changelog": "- 在多个标签页中编辑草稿和文件。草稿自动保存在本机，重新打开应用即可继续编辑。\n- 支持 Go、SQL、JSON 等 17 种格式的语法高亮，可折叠代码块，也可格式化 Go 和 JSON。\n- 使用多光标和常用的 JetBrains 快捷键批量编辑，查找替换支持正则表达式和全词匹配。\n- 右键点击标签页可以关闭其他、左侧、右侧、已保存或全部标签页。关闭前会提示保存未写入文件的修改。\n- 从编辑区右键菜单或工具栏打开文本处理面板。支持 URL、表单、Base64、JSON、大小写和按行处理等 19 个操作，可对选区或全文执行并一次撤销。\n- 在「关于与更新」中查看版本与更新日志，按需启用启动检查、忽略某个版本，或用浏览器下载对应系统的安装包。",
+  "changelogs": {
+    "zh-CN": "- 在多个标签页中编辑草稿和文件。草稿自动保存在本机，重新打开应用即可继续编辑。\n- 支持 Go、SQL、JSON 等 17 种格式的语法高亮，可折叠代码块，也可格式化 Go 和 JSON。\n- 使用多光标和常用的 JetBrains 快捷键批量编辑，查找替换支持正则表达式和全词匹配。\n- 右键点击标签页可以关闭其他、左侧、右侧、已保存或全部标签页。关闭前会提示保存未写入文件的修改。\n- 从编辑区右键菜单或工具栏打开文本处理面板。支持 URL、表单、Base64、JSON、大小写和按行处理等 19 个操作，可对选区或全文执行并一次撤销。\n- 在「关于与更新」中查看版本与更新日志，按需启用启动检查、忽略某个版本，或用浏览器下载对应系统的安装包。",
+    "en-US": "- Edit drafts and files in separate tabs. Drafts are saved locally and restored when you reopen the app.\n- Syntax highlighting covers 17 languages and formats, including Go, SQL and JSON. You can fold code blocks and format Go or JSON.\n- Use multiple cursors and familiar JetBrains shortcuts to edit several lines at once. Find and replace text using regular expressions or whole-word matching.\n- Right-click a tab to close other tabs, tabs to either side, saved tabs or all tabs. The editor prompts you to save any unsaved changes before closing.\n- Use the toolbar or right-click the editor for 19 text tools, including URL, form, Base64 and JSON conversions, case changes and line cleanup. Apply them to selections or the whole document and undo in one step.\n- Open About and Updates to read release notes, check for updates at startup or on demand, skip a version, or download the installer for your system in a browser."
+  },
+  "downloads": {
+    "darwin": "https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.0/VloamEditor-0.1.0.dmg",
+    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.1.0/VloamEditor-0.1.0.dmg",
+    "windows": "https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.0/VloamEditor-0.1.0-amd64-installer.exe",
+    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.1.0/VloamEditor-0.1.0-amd64-installer.exe"
+  }
+}
