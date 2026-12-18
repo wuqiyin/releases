@@ -9,9 +9,9 @@
     "en-US": "- Press Alt+F8 to preview a calculation, then Enter to replace the expression or Shift+Enter to append the result. Calculate several lines or selections at once using common math functions.\n- Press Alt+F9 to preview and convert Beijing time, UTC and Unix timestamps in seconds, milliseconds, microseconds or nanoseconds. Convert multiple lines in one edit.\n- Press Alt+Shift+F9 to insert the current Beijing time at each cursor. To use another format, select it in the time converter and press Shift+Enter.\n- Usage statistics are on by default. The app reports launches and hourly uptime. The server records the source IP and its approximate location. You can turn reporting off in About & Updates."
   },
   "downloads": {
-    "darwin": "https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg",
+    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.1.1.dmg",
     "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg",
-    "windows": "https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe",
+    "windows": "https://dl.vloam.com/editor/VloamEditor-0.1.1-amd64-installer.exe",
     "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe"
   }
 }

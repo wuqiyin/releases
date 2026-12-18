@@ -10,8 +10,8 @@
     "zh-CN": "### 问题修复\n- 修复切换表 Tab 后，未超出宽度的 WHERE 条件偶尔显示为两行的问题，并在容器宽度变化时重新计算展开状态。\n- 从历史记录打开 SQL 控制台时，安全省略当前数据库的冗余前缀，保留跨库引用、字符串、注释和原始历史内容。\n- 修复去除库名前缀时关键字与表名粘连的问题；对受 SQL 模式影响或无法安全改写的语句保留原文。\n- 修复历史回填期间切换或关闭工作区、并发打开记录引起的标签状态和焦点问题。"
   },
   "downloads": {
-    "darwin": "https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2.dmg",
-    "windows": "https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2-amd64-installer.exe",
+    "darwin": "https://dl.vloam.com/db/VloamDB-3.6.2.dmg",
+    "windows": "https://dl.vloam.com/db/VloamDB-3.6.2-amd64-installer.exe",
     "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2.dmg",
     "windows_direct": "https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2-amd64-installer.exe"
   }

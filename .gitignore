@@ -2,3 +2,9 @@
 .openidea/
 .idea/
 .vscode/
+
+# Pages output and release installers stay out of Git.
+/_site/
+*.dmg
+*.exe
+__pycache__/

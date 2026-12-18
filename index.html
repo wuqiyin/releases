@@ -537,6 +537,24 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+    .backup-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .backup-links a {
+      color: var(--primary);
+      text-underline-offset: 3px;
+    }
+    .backup-links a:hover {
+      color: #fff;
+    }
+    .backup-links:not(:has(a:not([hidden]))) {
+      display: none;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -715,7 +733,7 @@
             <div class="product-info">
               <div class="product-icon icon-clip" aria-hidden="true">📋</div>
               <div class="product-titles">
-                <h2 itemprop="name">VloamClip <span class="version-tag" id="clip-ver" itemprop="softwareVersion">v1.1.8</span></h2>
+                <h2 itemprop="name">VloamClip <span id="clip-ver" class="version-tag" itemprop="softwareVersion">v1.1.12</span></h2>
                 <div class="tagline" id="i18n-clip-tagline">手不离键盘的极速剪贴板利器</div>
               </div>
             </div>
@@ -733,20 +751,35 @@
 
         <div class="actions-group">
           <div class="btn-row">
-            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8.dmg" class="btn btn-primary" id="clip-mac-btn" itemprop="downloadUrl">
+            <a id="clip-mac-btn" href="https://dl.vloam.com/clip/VloamClip-1.1.12.dmg" class="btn btn-primary" itemprop="downloadUrl">
               🍏 macOS (.dmg)
             </a>
-            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8-amd64-installer.exe" class="btn btn-secondary" id="clip-win-btn">
+            <a id="clip-win-btn" href="https://dl.vloam.com/clip/VloamClip-1.1.12-amd64-installer.exe" class="btn btn-secondary">
               🪟 Windows (.exe)
             </a>
+          </div>
+          <div class="backup-links">
+            <span id="clip-backup-label">GitHub 备用下载</span>
+            <a id="clip-mac-direct" href="https://github.com/wuqiyin/releases/releases/download/clip-v1.1.12/VloamClip-1.1.12.dmg">macOS</a>
+            <a id="clip-win-direct" href="https://github.com/wuqiyin/releases/releases/download/clip-v1.1.12/VloamClip-1.1.12-amd64-installer.exe">Windows</a>
           </div>
           <button type="button" class="btn btn-ghost" id="clip-log-toggle" onclick="toggleChangelog('clip')">
             📝 查看更新日志
           </button>
-          <div class="changelog-box" id="clip-changelog">
-### 体验与稳定性优化
-- 消除系统密码授权弹窗：升级本地安全加密存储方案，彻底消除 macOS 下启动或登录时可能出现的系统锁屏密码授权弹窗，使用更加静默顺畅。
-          </div>
+          <div id="clip-changelog" class="changelog-box">### 点击与预览
+- **互斥的点击模式**：在设置「窗口」中选择单击复制（默认）、单击粘贴或双击粘贴，历史和常用条目每次只执行所选模式。
+- **单击立即响应**：单击模式无需等待双击，立即复制或粘贴；双击粘贴模式下，首击只选中条目。设置改动立即同步主窗口。
+- **点击模式更可靠**：修复首次打开时误用默认模式、快速重复点击被忽略的问题；修改点击行为不再重复注册快捷键。
+- **弱网下及时复制粘贴**：复用动作使用本地授权校验，不等待后台账号刷新，并避免首次打开时重复刷新账号。
+- **付款信息加载动画**：加载时显示主题色旋转动画，网络较慢时持续提供反馈；失败后可重试。
+- **跨页预览不串内容**：修复切换历史、常用和队列时，旧预览请求覆盖或关闭新预览的问题，并防止面板收起后旧预览重新弹出。
+
+### 采集、粘贴与数据修复
+- **连续复制不漏条**：修复队列回写剪贴板后，短时间内复制的新内容被误判为自身写入的问题。
+- **Windows 置顶粘贴目标正确**：持续跟踪最近使用的外部窗口，修复切换应用后向旧窗口粘贴的问题。
+- **队列自动退出更稳妥**：最后一项粘贴完成时，若有新内容入队则保持队列开启，避免并发操作误关闭新会话。
+- **同秒历史排序更准确**：重新复制或复用旧条目后正确更新顺序，并在备份往返时保留同秒条目的顺序。
+- **退出清理正常执行**：修复「退出时清空历史」未被调用的问题，防止退出过程中仍有采集内容写入，并保留常用条目。</div>
         </div>
       </article>
 
@@ -759,7 +792,7 @@
             <div class="product-info">
               <div class="product-icon icon-db" aria-hidden="true">🗄️</div>
               <div class="product-titles">
-                <h2 itemprop="name">VloamDB <span class="version-tag" id="db-ver" itemprop="softwareVersion">v3.5.1</span></h2>
+                <h2 itemprop="name">VloamDB <span id="db-ver" class="version-tag" itemprop="softwareVersion">v3.6.2</span></h2>
                 <div class="tagline" id="i18n-db-tagline">现代高效跨平台数据库管理工作台</div>
               </div>
             </div>
@@ -777,21 +810,26 @@
 
         <div class="actions-group">
           <div class="btn-row">
-            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1.dmg" class="btn btn-primary" id="db-mac-btn" itemprop="downloadUrl">
+            <a id="db-mac-btn" href="https://dl.vloam.com/db/VloamDB-3.6.2.dmg" class="btn btn-primary" itemprop="downloadUrl">
               🍏 macOS (.dmg)
             </a>
-            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1-amd64-installer.exe" class="btn btn-secondary" id="db-win-btn">
+            <a id="db-win-btn" href="https://dl.vloam.com/db/VloamDB-3.6.2-amd64-installer.exe" class="btn btn-secondary">
               🪟 Windows (.exe)
             </a>
+          </div>
+          <div class="backup-links">
+            <span id="db-backup-label">GitHub 备用下载</span>
+            <a id="db-mac-direct" href="https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2.dmg">macOS</a>
+            <a id="db-win-direct" href="https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2-amd64-installer.exe">Windows</a>
           </div>
           <button type="button" class="btn btn-ghost" id="db-log-toggle" onclick="toggleChangelog('db')">
             📝 查看更新日志
           </button>
-          <div class="changelog-box" id="db-changelog">
-### 功能与优化
-- 状态栏执行状态指示器优化：修复 SQL 执行中绿色状态圆点在左边缘被裁切变扁的问题。
-- 输入框原生预测与自动补全防护：全局输入属性补全 autoComplete="off"，避免历史表单记忆干扰。
-          </div>
+          <div id="db-changelog" class="changelog-box">### 问题修复
+- 修复切换表 Tab 后，未超出宽度的 WHERE 条件偶尔显示为两行的问题，并在容器宽度变化时重新计算展开状态。
+- 从历史记录打开 SQL 控制台时，安全省略当前数据库的冗余前缀，保留跨库引用、字符串、注释和原始历史内容。
+- 修复去除库名前缀时关键字与表名粘连的问题；对受 SQL 模式影响或无法安全改写的语句保留原文。
+- 修复历史回填期间切换或关闭工作区、并发打开记录引起的标签状态和焦点问题。</div>
         </div>
       </article>
 
@@ -804,7 +842,7 @@
             <div class="product-info">
               <div class="product-icon icon-editor" aria-hidden="true">📝</div>
               <div class="product-titles">
-                <h2 itemprop="name">VloamEditor <span class="version-tag" id="editor-ver" itemprop="softwareVersion">v0.1.1</span></h2>
+                <h2 itemprop="name">VloamEditor <span id="editor-ver" class="version-tag" itemprop="softwareVersion">v0.1.1</span></h2>
                 <div class="tagline" id="i18n-editor-tagline">轻量级文本与代码编辑器</div>
               </div>
             </div>
@@ -822,22 +860,25 @@
 
         <div class="actions-group">
           <div class="btn-row">
-            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg" class="btn btn-primary" id="editor-mac-btn" itemprop="downloadUrl">
+            <a id="editor-mac-btn" href="https://dl.vloam.com/editor/VloamEditor-0.1.1.dmg" class="btn btn-primary" itemprop="downloadUrl">
               🍏 macOS (.dmg)
             </a>
-            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe" class="btn btn-secondary" id="editor-win-btn">
+            <a id="editor-win-btn" href="https://dl.vloam.com/editor/VloamEditor-0.1.1-amd64-installer.exe" class="btn btn-secondary">
               🪟 Windows (.exe)
             </a>
+          </div>
+          <div class="backup-links">
+            <span id="editor-backup-label">GitHub 备用下载</span>
+            <a id="editor-mac-direct" href="https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg">macOS</a>
+            <a id="editor-win-direct" href="https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe">Windows</a>
           </div>
           <button type="button" class="btn btn-ghost" id="editor-log-toggle" onclick="toggleChangelog('editor')">
             📝 查看更新日志
           </button>
-          <div class="changelog-box" id="editor-changelog">
-- 选中算式后按 ⌥F8 查看结果，按回车替换或按 Shift+回车追加结果。支持多行、多个选区和常用数学函数。
+          <div id="editor-changelog" class="changelog-box">- 选中算式后按 ⌥F8 查看结果，按回车替换或按 Shift+回车追加结果。支持多行、多个选区和常用数学函数。
 - 按 ⌥F9 预览并转换北京时间、UTC 和秒、毫秒、微秒、纳秒时间戳，支持按行批量转换。
 - 按 ⇧⌥F9 在光标处插入当前北京时间。也可以在时间转换面板选择格式，按 Shift+回车插入当前时间，支持多光标。
-- 新增使用统计，默认开启，可在「关于与更新」中关闭。应用启动时上报一次，之后每运行一小时上报一次。服务端记录 IP 和归属地。
-          </div>
+- 新增使用统计，默认开启，可在「关于与更新」中关闭。应用启动时上报一次，之后每运行一小时上报一次。服务端记录 IP 和归属地。</div>
         </div>
       </article>
 
@@ -896,6 +937,7 @@
         editorF4: '🧩 JSON 格式化',
         macBtn: '🍏 macOS (.dmg)',
         winBtn: '🪟 Windows (.exe)',
+        backupLabel: 'GitHub 备用下载',
         logToggle: '📝 查看更新日志',
         footerClip: 'VloamClip 官网',
         footerDb: 'VloamDB 官网',
@@ -934,6 +976,7 @@
         editorF4: '🧩 JSON formatting',
         macBtn: '🍏 macOS (.dmg)',
         winBtn: '🪟 Windows (.exe)',
+        backupLabel: 'GitHub backup',
         logToggle: '📝 View Release Notes',
         footerClip: 'VloamClip Site',
         footerDb: 'VloamDB Site',
@@ -979,6 +1022,7 @@
         }
         document.getElementById(id + '-mac-btn').textContent = t.macBtn;
         document.getElementById(id + '-win-btn').textContent = t.winBtn;
+        document.getElementById(id + '-backup-label').textContent = t.backupLabel;
         document.getElementById(id + '-log-toggle').textContent = t.logToggle;
         renderChangelog(id);
       }
@@ -1022,9 +1066,15 @@
         const manifest = await res.json();
         manifests[id] = manifest;
         if (manifest.version) document.getElementById(id + '-ver').textContent = 'v' + manifest.version;
-        const { darwin, windows } = manifest.downloads || {};
-        if (darwin) document.getElementById(id + '-mac-btn').href = darwin;
-        if (windows) document.getElementById(id + '-win-btn').href = windows;
+        const downloads = manifest.downloads || {};
+        for (const [platform, button] of [['darwin', 'mac'], ['windows', 'win']]) {
+          const primary = downloads[platform];
+          const direct = downloads[platform + '_direct'];
+          if (primary) document.getElementById(`${id}-${button}-btn`).href = primary;
+          const backup = document.getElementById(`${id}-${button}-direct`);
+          backup.hidden = !direct || direct === primary;
+          if (direct) backup.href = direct;
+        }
         renderChangelog(id);
       } catch (e) {
         console.warn(id + ' manifest error:', e);

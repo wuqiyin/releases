@@ -84,4 +84,4 @@ A: Binaries and releases are freely available via the official release hub (http
 A: No. VloamClip is strictly local-first. All data is stored in a local SQLite database with optional AES-256 encryption.
 
 ### Q: How do automatic updates work?
-A: Applications check https://dl.vloam.com/<app>/version.json upon launch or via manual check, with automated domestic and global CDN fallback mirrors.
+A: Applications check https://dl.vloam.com/<app>/version.json. The darwin and windows fields point to versioned installers on dl.vloam.com. The darwin_direct and windows_direct fields link to the same files on GitHub Releases, which also hosts older versions.

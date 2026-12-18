@@ -31,11 +31,8 @@
 
 - **官方网站**：[https://clip.vloam.com](https://clip.vloam.com)
 - **版本配置**：[`clip/version.json`](./clip/version.json)
-- **下载通道**：
-  - 🍏 **macOS 下载 (Universal .dmg)**：  
-    [国内极速加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8.dmg) · *[GitHub 原始直链](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8.dmg)*
-  - 🪟 **Windows 下载 (NSIS .exe)**：  
-    [国内极速加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8-amd64-installer.exe) · *[GitHub 原始直链](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8-amd64-installer.exe)*
+- [下载最新版（macOS / Windows）和查看更新日志](https://dl.vloam.com/?lang=zh#clip)
+- GitHub 备用下载 (v1.1.12) · [macOS (.dmg)](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.12/VloamClip-1.1.12.dmg) · [Windows (.exe)](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.12/VloamClip-1.1.12-amd64-installer.exe)
 
 ---
 
@@ -45,11 +42,8 @@
 
 - **官方网站**：[https://db.vloam.com](https://db.vloam.com)
 - **版本配置**：[`db/version.json`](./db/version.json)
-- **下载通道**：
-  - 🍏 **macOS 下载 (.dmg)**：  
-    [国内极速加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1.dmg) · *[GitHub 原始直链](https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1.dmg)*
-  - 🪟 **Windows 下载 (.exe)**：  
-    [国内极速加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1-amd64-installer.exe) · *[GitHub 原始直链](https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1-amd64-installer.exe)*
+- [下载最新版（macOS / Windows）和查看更新日志](https://dl.vloam.com/?lang=zh#db)
+- GitHub 备用下载 (v3.6.2) · [macOS (.dmg)](https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2.dmg) · [Windows (.exe)](https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2-amd64-installer.exe)
 
 ---
 
@@ -58,10 +52,9 @@
 >
 > 在多个标签页中编辑 SQL、JSON 和代码片段，重启后自动恢复本地草稿。支持语法高亮、多光标编辑、正则查找替换、算式计算和时间戳转换。
 
-- [下载页与更新日志](https://dl.vloam.com/?lang=zh#editor)
+- [下载最新版（macOS / Windows）和查看更新日志](https://dl.vloam.com/?lang=zh#editor)
 - 版本配置 [`editor/version.json`](./editor/version.json)
-- 🍏 **macOS (Universal .dmg)** · [加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg) · [GitHub 直链](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg)
-- 🪟 **Windows (x64 .exe)** · [加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe) · [GitHub 直链](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe)
+- GitHub 备用下载 (v0.1.1) · [macOS (.dmg)](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg) · [Windows (.exe)](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe)
 
 ---
 
@@ -69,6 +62,8 @@
 
 ```text
 .
+├── .github/workflows/pages.yml
+├── scripts/build_pages.py
 ├── CNAME                  # dl.vloam.com 域名绑定配置
 ├── .nojekyll              # 禁用 Jekyll 保证静态资源直出
 ├── index.html             # 支持中英双语自适应的在线下载中心首页
@@ -81,6 +76,18 @@
 └── editor/
     └── version.json       # VloamEditor 客户端检测更新索引
 ```
+
+---
+
+## 发布下载站
+
+在仓库 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**，保留自定义域名 `dl.vloam.com`。向 `main` 推送更新会触发部署，也可以从 Actions 手动运行 **Deploy Vloam downloads**。
+
+每个应用先在 GitHub Releases 发布安装包，再更新对应的 `version.json`。工作流按三个清单指定的版本下载六个安装包，核对大小和 SHA-256 后，把网站、清单和安装包一起部署到 Pages。校验失败会停止部署。安装包只进入部署产物，历史版本保存在 GitHub Releases。
+
+- 主下载地址为 `https://dl.vloam.com/<应用目录>/<含版本号的安装包文件名>`。每次部署只保留各应用的最新版本。
+- 清单中的 `darwin_direct` 和 `windows_direct` 指向同版本 GitHub 安装包。分享长期链接时请使用上方的下载页。
+- 本地可用 Python 3 和 curl 运行 `python3 scripts/build_pages.py "$(mktemp -d)/site"` 验证构建。输出目录必须尚不存在。
 
 ---
 

@@ -31,11 +31,8 @@ This repository serves as the official distribution and update center for all de
 
 - **Official Website**: [https://clip.vloam.com](https://clip.vloam.com)
 - **Version Manifest**: [`clip/version.json`](./clip/version.json)
-- **Direct Downloads**:
-  - 🍏 **macOS (Universal .dmg)**:  
-    [Fast CDN Mirror (Global/CN)](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8.dmg) · *[GitHub Direct](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8.dmg)*
-  - 🪟 **Windows (NSIS .exe)**:  
-    [Fast CDN Mirror (Global/CN)](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8-amd64-installer.exe) · *[GitHub Direct](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8-amd64-installer.exe)*
+- [Latest macOS and Windows downloads and release notes](https://dl.vloam.com/?lang=en#clip)
+- GitHub backup (v1.1.12) · [macOS (.dmg)](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.12/VloamClip-1.1.12.dmg) · [Windows (.exe)](https://github.com/wuqiyin/releases/releases/download/clip-v1.1.12/VloamClip-1.1.12-amd64-installer.exe)
 
 ---
 
@@ -45,11 +42,8 @@ This repository serves as the official distribution and update center for all de
 
 - **Official Website**: [https://db.vloam.com](https://db.vloam.com)
 - **Version Manifest**: [`db/version.json`](./db/version.json)
-- **Direct Downloads**:
-  - 🍏 **macOS (.dmg)**:  
-    [Fast CDN Mirror (Global/CN)](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1.dmg) · *[GitHub Direct](https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1.dmg)*
-  - 🪟 **Windows (.exe)**:  
-    [Fast CDN Mirror (Global/CN)](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1-amd64-installer.exe) · *[GitHub Direct](https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1-amd64-installer.exe)*
+- [Latest macOS and Windows downloads and release notes](https://dl.vloam.com/?lang=en#db)
+- GitHub backup (v3.6.2) · [macOS (.dmg)](https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2.dmg) · [Windows (.exe)](https://github.com/wuqiyin/releases/releases/download/db-v3.6.2/VloamDB-3.6.2-amd64-installer.exe)
 
 ---
 
@@ -58,10 +52,9 @@ This repository serves as the official distribution and update center for all de
 >
 > Edit SQL, JSON and code snippets in tabs that restore local drafts on restart. Use syntax highlighting, multiple cursors and regex search and replace. Evaluate expressions or convert timestamps directly in the editor.
 
-- [Downloads and release notes](https://dl.vloam.com/?lang=en#editor)
+- [Latest macOS and Windows downloads and release notes](https://dl.vloam.com/?lang=en#editor)
 - Version manifest [`editor/version.json`](./editor/version.json)
-- 🍏 **macOS (Universal .dmg)** · [Fast mirror](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg) · [GitHub direct](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg)
-- 🪟 **Windows (x64 .exe)** · [Fast mirror](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe) · [GitHub direct](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe)
+- GitHub backup (v0.1.1) · [macOS (.dmg)](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg) · [Windows (.exe)](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe)
 
 ---
 
@@ -69,6 +62,8 @@ This repository serves as the official distribution and update center for all de
 
 ```text
 .
+├── .github/workflows/pages.yml
+├── scripts/build_pages.py
 ├── CNAME                  # Custom domain binding for dl.vloam.com
 ├── .nojekyll              # Bypasses Jekyll for raw static asset delivery
 ├── index.html             # Responsive online download center with auto-sync
@@ -81,6 +76,18 @@ This repository serves as the official distribution and update center for all de
 └── editor/
     └── version.json       # Auto-update manifest for VloamEditor
 ```
+
+---
+
+## Deploy the download site
+
+In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source and keep the custom domain `dl.vloam.com`. Pushes to `main` deploy the site. You can also run **Deploy Vloam downloads** manually in Actions.
+
+Publish each app's installers to GitHub Releases before updating its `version.json`. The workflow fetches the six installers selected by the three manifests and checks their sizes and SHA-256 digests before deploying the site, manifests and installers together. Failed verification stops deployment. Installers stay out of Git and historical releases remain on GitHub.
+
+- Pages serves the current version of each app at `https://dl.vloam.com/<app>/<versioned-filename>`.
+- The `darwin_direct` and `windows_direct` fields link to the same packages on GitHub. Share the product page for a stable link to the latest version.
+- To test locally with Python 3 and curl, run `python3 scripts/build_pages.py "$(mktemp -d)/site"`. Use a new output directory for every build.
 
 ---
 
