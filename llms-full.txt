@@ -1,7 +1,7 @@
 # Vloam Release Portal - Complete System & Product Reference
 
 ## Overview
-Vloam produces modern, lightweight, high-performance desktop productivity software built with Go and modern web frontend architectures (Wails framework).
+Vloam builds desktop productivity tools in Go. VloamClip and VloamDB use Wails. VloamEditor uses Viva.
 
 Official Portal: https://dl.vloam.com
 GitHub Repository: https://github.com/wuqiyin/releases
@@ -51,6 +51,27 @@ VloamDB is a lightweight, responsive desktop database GUI client that provides d
 - Web Portal: https://dl.vloam.com/#db
 - Version Manifest: https://dl.vloam.com/db/version.json
 - Pricing: Free to download and use.
+
+---
+
+## 3. VloamEditor (Text and Code Editor)
+
+### What is VloamEditor?
+VloamEditor is a lightweight desktop editor for text, SQL, JSON and code snippets. It saves drafts locally and restores tabs when the app reopens.
+
+### Core Capabilities
+- Highlight syntax in 17 languages and formats, fold code blocks and format Go or JSON.
+- Edit several selections at once with multiple cursors or use regular expressions to find and replace text.
+- Apply URL, Base64 and JSON conversions to a selection or an entire document.
+- Evaluate selected expressions and convert between Beijing time, UTC and Unix timestamps.
+
+### Supported Platforms
+- macOS on Apple Silicon and Intel (universal DMG).
+- Windows x64 (EXE installer).
+
+### Distribution Endpoints
+- [Downloads and release notes](https://dl.vloam.com/#editor)
+- [Version manifest](https://dl.vloam.com/editor/version.json)
 
 ---
 

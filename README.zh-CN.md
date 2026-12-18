@@ -53,6 +53,18 @@
 
 ---
 
+### 3. 📝 VloamEditor
+> **轻量级文本与代码编辑器**
+>
+> 在多个标签页中编辑 SQL、JSON 和代码片段，重启后自动恢复本地草稿。支持语法高亮、多光标编辑、正则查找替换、算式计算和时间戳转换。
+
+- [下载页与更新日志](https://dl.vloam.com/?lang=zh#editor)
+- 版本配置 [`editor/version.json`](./editor/version.json)
+- 🍏 **macOS (Universal .dmg)** · [加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg) · [GitHub 直链](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg)
+- 🪟 **Windows (x64 .exe)** · [加速镜像](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe) · [GitHub 直链](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe)
+
+---
+
 ## 🌐 目录结构说明
 
 ```text
@@ -64,8 +76,10 @@
 ├── README.zh-CN.md        # 简体中文说明文档
 ├── clip/
 │   └── version.json       # VloamClip 客户端检测更新索引
-└── db/
-    └── version.json       # VloamDB 客户端检测更新索引
+├── db/
+│   └── version.json       # VloamDB 客户端检测更新索引
+└── editor/
+    └── version.json       # VloamEditor 客户端检测更新索引
 ```
 
 ---

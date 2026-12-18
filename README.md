@@ -53,6 +53,18 @@ This repository serves as the official distribution and update center for all de
 
 ---
 
+### 3. 📝 VloamEditor
+> **Lightweight text and code editor**
+>
+> Edit SQL, JSON and code snippets in tabs that restore local drafts on restart. Use syntax highlighting, multiple cursors and regex search and replace. Evaluate expressions or convert timestamps directly in the editor.
+
+- [Downloads and release notes](https://dl.vloam.com/?lang=en#editor)
+- Version manifest [`editor/version.json`](./editor/version.json)
+- 🍏 **macOS (Universal .dmg)** · [Fast mirror](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg) · [GitHub direct](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg)
+- 🪟 **Windows (x64 .exe)** · [Fast mirror](https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe) · [GitHub direct](https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe)
+
+---
+
 ## 🌐 Repository Architecture
 
 ```text
@@ -64,8 +76,10 @@ This repository serves as the official distribution and update center for all de
 ├── README.zh-CN.md        # 简体中文说明文档
 ├── clip/
 │   └── version.json       # Auto-update manifest for VloamClip
-└── db/
-    └── version.json       # Auto-update manifest for VloamDB
+├── db/
+│   └── version.json       # Auto-update manifest for VloamDB
+└── editor/
+    └── version.json       # Auto-update manifest for VloamEditor
 ```
 
 ---

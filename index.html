@@ -7,8 +7,8 @@
   <!-- Primary SEO Meta Tags -->
   <title id="meta-title">Vloam 官方下载中心 | Vloam Release Hub</title>
   <meta name="title" id="meta-title-tag" content="Vloam 官方下载中心 | Vloam Release Hub">
-  <meta name="description" id="meta-desc" content="Vloam 官方软件发布与下载中心，提供 VloamClip 剪贴板利器、VloamDB 数据库管理工具等全套现代化跨平台桌面应用的最新版本与高速直链下载。">
-  <meta name="keywords" content="Vloam, VloamClip, VloamDB, 剪贴板, 剪切板管理, 剪贴板利器, 全键盘流, Vim剪贴板, 数据库管理工具, 跨平台客户端, macOS下载, Windows下载, clipboard manager, database client, desktop app, free download">
+  <meta name="description" id="meta-desc" content="下载适用于 macOS 和 Windows 的 VloamClip 剪贴板管理器、VloamDB 数据库客户端和 VloamEditor 文本编辑器，查看各应用的最新版本和更新日志。">
+  <meta name="keywords" content="Vloam, VloamClip, VloamDB, VloamEditor, 文本编辑器, 代码编辑器, text editor, 剪贴板, 剪切板管理, 剪贴板利器, 全键盘流, Vim剪贴板, 数据库管理工具, 跨平台客户端, macOS下载, Windows下载, clipboard manager, database client, desktop app, free download">
   <meta name="author" content="Vloam">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#090d16">
@@ -25,7 +25,7 @@
   <meta property="og:url" content="https://dl.vloam.com/">
   <meta property="og:site_name" content="Vloam Release Hub">
   <meta property="og:title" id="og-title" content="Vloam 官方下载中心 | Vloam Release Hub">
-  <meta property="og:description" id="og-desc" content="Vloam 官方软件发布与下载中心，提供 VloamClip 剪贴板利器、VloamDB 数据库管理工具等全套现代化跨平台桌面应用的最新版本与高速直链下载。">
+  <meta property="og:description" id="og-desc" content="下载适用于 macOS 和 Windows 的 VloamClip 剪贴板管理器、VloamDB 数据库客户端和 VloamEditor 文本编辑器，查看各应用的最新版本和更新日志。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
 
@@ -33,7 +33,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://dl.vloam.com/">
   <meta name="twitter:title" id="twitter-title" content="Vloam Release Hub | Vloam 官方下载中心">
-  <meta name="twitter:description" id="twitter-desc" content="Official release and download hub for Vloam desktop applications (VloamClip, VloamDB). Direct CDN downloads.">
+  <meta name="twitter:description" id="twitter-desc" content="Download VloamClip, VloamDB and VloamEditor for macOS and Windows. Find the latest versions and release notes for each app.">
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><path d='M30 70 L50 25 L70 70 Z' fill='%2338bdf8'/></svg>">
@@ -87,6 +87,20 @@
         "downloadUrl": "https://dl.vloam.com"
       },
       {
+        "@type": "SoftwareApplication",
+        "name": "VloamEditor",
+        "operatingSystem": "macOS, Windows",
+        "applicationCategory": "DeveloperApplication",
+        "description": "Lightweight text and code editor with local draft recovery, multi-cursor editing, syntax highlighting and JSON formatting.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://dl.vloam.com/#editor",
+        "downloadUrl": "https://dl.vloam.com/#editor"
+      },
+      {
         "@type": "FAQPage",
         "@id": "https://dl.vloam.com/#faq",
         "mainEntity": [
@@ -104,6 +118,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "VloamDB supports MySQL, PostgreSQL, SQLite, and Redis with smart SQL autocompletion and lightweight native desktop performance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I do with VloamEditor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VloamEditor lets you edit text and code, format JSON and Go, calculate selected expressions and convert timestamps on macOS and Windows."
             }
           },
           {
@@ -167,7 +189,7 @@
     body::before, body::after {
       content: "";
       position: absolute;
-      width: 500px;
+      width: min(500px, 90%);
       height: 500px;
       border-radius: 50%;
       filter: blur(140px);
@@ -187,7 +209,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 24px;
       width: 100%;
@@ -353,17 +375,31 @@
     /* Product Grid */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
       margin: 36px 0 64px;
     }
-    @media (max-width: 640px) {
+    @media (min-width: 801px) and (max-width: 1039px) {
       .products-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .product-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc((100% - 22px) / 2);
+        justify-self: center;
+      }
+    }
+    @media (max-width: 800px) {
+      .products-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 520px;
+        margin-inline: auto;
       }
       .hero h1 {
         font-size: 30px;
       }
+    }
+    @media (max-width: 959px) {
       .nav-links {
         display: none;
       }
@@ -373,9 +409,9 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 32px;
+      padding: clamp(18px, 2vw, 26px);
       backdrop-filter: blur(16px);
-      transition: all 0.25s ease;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -386,6 +422,26 @@
       border-color: var(--card-border-hover);
       box-shadow: 0 16px 40px rgba(56, 189, 248, 0.1);
       transform: translateY(-2px);
+    }
+    .product-card:has(> :target) {
+      border-color: var(--primary);
+    }
+    .product-card > [id] {
+      scroll-margin-top: 120px;
+    }
+    /* Align headings, descriptions, features and downloads across each row. */
+    @supports (grid-template-rows: subgrid) {
+      .product-card, .product-card > [id] {
+        display: grid;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+      .product-card {
+        grid-row: span 4;
+      }
+      .product-card > [id] {
+        grid-row: span 3;
+      }
     }
 
     .card-header {
@@ -400,6 +456,7 @@
       gap: 14px;
     }
     .product-icon {
+      flex-shrink: 0;
       width: 52px;
       height: 52px;
       border-radius: 14px;
@@ -415,7 +472,11 @@
     .icon-db {
       background: linear-gradient(135deg, #6366f1, #a855f7);
     }
+    .icon-editor {
+      background: linear-gradient(135deg, #059669, #2dd4bf);
+    }
     .product-titles h2 {
+      flex-wrap: wrap;
       font-size: 22px;
       font-weight: 700;
       color: #fff;
@@ -448,15 +509,18 @@
 
     /* Features List */
     .features-list {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 28px;
     }
     .feature-chip {
+      display: grid;
+      place-items: center;
+      text-align: center;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 4px 10px;
+      padding: 4px;
       border-radius: 6px;
       font-size: 12px;
       color: var(--text-muted);
@@ -478,7 +542,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 10px 6px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -545,7 +609,8 @@
     .footer-links {
       display: flex;
       justify-content: center;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 8px 16px;
       margin-bottom: 12px;
     }
     .footer-links a {
@@ -555,6 +620,44 @@
     }
     .footer-links a:hover {
       color: #fff;
+    }
+    @media (max-width: 800px) {
+      .footer-links span {
+        display: none;
+      }
+    }
+    @media (min-width: 1040px) and (max-width: 1139px), (max-width: 420px) {
+      .product-card {
+        padding: 16px;
+      }
+      .product-info {
+        gap: 10px;
+      }
+      .product-icon {
+        width: 44px;
+        height: 44px;
+      }
+      .product-titles h2 {
+        gap: 4px 8px;
+        font-size: 20px;
+      }
+      .btn-row .btn {
+        font-size: 12px;
+        padding-inline: 3px;
+      }
+    }
+    @media (max-width: 420px) {
+      .container {
+        padding-inline: 14px;
+      }
+      .brand-tag {
+        display: none;
+      }
+    }
+    @media (max-width: 350px) {
+      .btn-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -572,6 +675,7 @@
         <nav class="nav-links" aria-label="Main Navigation">
           <a href="https://clip.vloam.com" class="nav-link" id="i18n-link-clip" target="_blank" rel="noopener">VloamClip 官网</a>
           <a href="https://db.vloam.com" class="nav-link" id="i18n-link-db" target="_blank" rel="noopener">VloamDB 官网</a>
+          <a href="#editor" class="nav-link" id="i18n-link-editor">VloamEditor 下载</a>
           <a href="https://github.com/wuqiyin/releases" class="nav-btn nav-link" target="_blank" rel="noopener" aria-label="GitHub Repository">
             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
             <span id="i18n-link-github">GitHub 仓库</span>
@@ -606,7 +710,7 @@
       <article class="product-card" id="card-clip" itemscope itemtype="https://schema.org/SoftwareApplication">
         <meta itemprop="applicationCategory" content="UtilitiesApplication">
         <meta itemprop="operatingSystem" content="macOS 10.15+, Windows 10/11, Linux">
-        <div>
+        <div id="clip">
           <div class="card-header">
             <div class="product-info">
               <div class="product-icon icon-clip" aria-hidden="true">📋</div>
@@ -630,7 +734,7 @@
         <div class="actions-group">
           <div class="btn-row">
             <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8.dmg" class="btn btn-primary" id="clip-mac-btn" itemprop="downloadUrl">
-              🍏 macOS 下载 (.dmg)
+              🍏 macOS (.dmg)
             </a>
             <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/clip-v1.1.8/VloamClip-1.1.8-amd64-installer.exe" class="btn btn-secondary" id="clip-win-btn">
               🪟 Windows (.exe)
@@ -650,7 +754,7 @@
       <article class="product-card" id="card-db" itemscope itemtype="https://schema.org/SoftwareApplication">
         <meta itemprop="applicationCategory" content="DeveloperApplication">
         <meta itemprop="operatingSystem" content="macOS 10.15+, Windows 10/11, Linux">
-        <div>
+        <div id="db">
           <div class="card-header">
             <div class="product-info">
               <div class="product-icon icon-db" aria-hidden="true">🗄️</div>
@@ -674,7 +778,7 @@
         <div class="actions-group">
           <div class="btn-row">
             <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1.dmg" class="btn btn-primary" id="db-mac-btn" itemprop="downloadUrl">
-              🍏 macOS 下载 (.dmg)
+              🍏 macOS (.dmg)
             </a>
             <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/db-v3.5.1/VloamDB-3.5.1-amd64-installer.exe" class="btn btn-secondary" id="db-win-btn">
               🪟 Windows (.exe)
@@ -691,6 +795,52 @@
         </div>
       </article>
 
+      <!-- Card 3: VloamEditor -->
+      <article class="product-card" id="card-editor" itemscope itemtype="https://schema.org/SoftwareApplication">
+        <meta itemprop="applicationCategory" content="DeveloperApplication">
+        <meta itemprop="operatingSystem" content="macOS, Windows">
+        <div id="editor">
+          <div class="card-header">
+            <div class="product-info">
+              <div class="product-icon icon-editor" aria-hidden="true">📝</div>
+              <div class="product-titles">
+                <h2 itemprop="name">VloamEditor <span class="version-tag" id="editor-ver" itemprop="softwareVersion">v0.1.1</span></h2>
+                <div class="tagline" id="i18n-editor-tagline">轻量级文本与代码编辑器</div>
+              </div>
+            </div>
+          </div>
+          <p class="product-desc" id="i18n-editor-desc" itemprop="description">
+            在多个标签页里编辑 SQL、JSON 和代码片段，重启后自动恢复本地草稿。还能直接计算选中的算式，批量转换时间戳。
+          </p>
+          <div class="features-list" id="editor-features">
+            <span class="feature-chip" id="i18n-editor-f1">🎨 语法高亮</span>
+            <span class="feature-chip" id="i18n-editor-f2">⌨️ 多光标编辑</span>
+            <span class="feature-chip" id="i18n-editor-f3">🔎 正则替换</span>
+            <span class="feature-chip" id="i18n-editor-f4">🧩 JSON 格式化</span>
+          </div>
+        </div>
+
+        <div class="actions-group">
+          <div class="btn-row">
+            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg" class="btn btn-primary" id="editor-mac-btn" itemprop="downloadUrl">
+              🍏 macOS (.dmg)
+            </a>
+            <a href="https://ghfast.top/https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe" class="btn btn-secondary" id="editor-win-btn">
+              🪟 Windows (.exe)
+            </a>
+          </div>
+          <button type="button" class="btn btn-ghost" id="editor-log-toggle" onclick="toggleChangelog('editor')">
+            📝 查看更新日志
+          </button>
+          <div class="changelog-box" id="editor-changelog">
+- 选中算式后按 ⌥F8 查看结果，按回车替换或按 Shift+回车追加结果。支持多行、多个选区和常用数学函数。
+- 按 ⌥F9 预览并转换北京时间、UTC 和秒、毫秒、微秒、纳秒时间戳，支持按行批量转换。
+- 按 ⇧⌥F9 在光标处插入当前北京时间。也可以在时间转换面板选择格式，按 Shift+回车插入当前时间，支持多光标。
+- 新增使用统计，默认开启，可在「关于与更新」中关闭。应用启动时上报一次，之后每运行一小时上报一次。服务端记录 IP 和归属地。
+          </div>
+        </div>
+      </article>
+
     </div>
   </main>
 
@@ -701,6 +851,8 @@
         <a href="https://clip.vloam.com" id="i18n-footer-clip">VloamClip 官网</a>
         <span>·</span>
         <a href="https://db.vloam.com" id="i18n-footer-db">VloamDB 官网</a>
+        <span>·</span>
+        <a href="#editor" id="i18n-footer-editor">VloamEditor 下载</a>
         <span>·</span>
         <a href="https://github.com/wuqiyin/releases" id="i18n-footer-github">GitHub Releases 仓库</a>
         <span>·</span>
@@ -714,11 +866,12 @@
     const I18N = {
       zh: {
         pageTitle: 'Vloam 官方下载中心 | Vloam Release Hub',
-        metaDesc: 'Vloam 官方软件发布与下载中心，提供 VloamClip 剪贴板利器、VloamDB 数据库管理工具等全套现代化跨平台桌面应用的最新版本与高速直链下载。',
-        ogDesc: '现代化跨平台桌面应用矩阵官方直链下载：VloamClip（全键盘剪贴板神器）与 VloamDB（现代数据库管理工具）。',
+        metaDesc: '下载适用于 macOS 和 Windows 的 VloamClip 剪贴板管理器、VloamDB 数据库客户端和 VloamEditor 文本编辑器，查看各应用的最新版本和更新日志。',
+        ogDesc: '下载 VloamClip 剪贴板管理器、VloamDB 数据库客户端和 VloamEditor 文本编辑器。',
         brandTag: '下载中心',
         linkClip: 'VloamClip 官网',
         linkDb: 'VloamDB 官网',
+        linkEditor: 'VloamEditor 下载',
         linkGithub: 'GitHub 仓库',
         heroBadge: '官方极速直链 · 持续自动构建',
         heroTitle: 'Vloam 官方软件发布中心',
@@ -735,7 +888,13 @@
         dbF2: '📊 直观可视化管理',
         dbF3: '⚡️ 毫秒级性能',
         dbF4: '🛠️ 极客体验',
-        macBtn: '🍏 macOS 下载 (.dmg)',
+        editorTagline: '轻量级文本与代码编辑器',
+        editorDesc: '在多个标签页里编辑 SQL、JSON 和代码片段，重启后自动恢复本地草稿。还能直接计算选中的算式，批量转换时间戳。',
+        editorF1: '🎨 语法高亮',
+        editorF2: '⌨️ 多光标编辑',
+        editorF3: '🔎 正则替换',
+        editorF4: '🧩 JSON 格式化',
+        macBtn: '🍏 macOS (.dmg)',
         winBtn: '🪟 Windows (.exe)',
         logToggle: '📝 查看更新日志',
         footerClip: 'VloamClip 官网',
@@ -745,28 +904,35 @@
       },
       en: {
         pageTitle: 'Vloam Release Hub | Official Downloads',
-        metaDesc: 'Official release and download hub for Vloam desktop applications (VloamClip, VloamDB). Direct high-speed CDN downloads, 100% free and automated.',
-        ogDesc: 'Official software release hub for Vloam desktop suite: VloamClip (keyboard-driven clipboard manager) and VloamDB (modern database management workspace).',
+        metaDesc: 'Download VloamClip, VloamDB and VloamEditor for macOS and Windows. Find the latest versions and release notes for each app.',
+        ogDesc: 'Download the VloamClip clipboard manager, VloamDB database client and VloamEditor text editor.',
         brandTag: 'Release Hub',
         linkClip: 'VloamClip Website',
         linkDb: 'VloamDB Website',
+        linkEditor: 'VloamEditor Download',
         linkGithub: 'GitHub Repo',
         heroBadge: 'Official Direct Links · Automated CI Delivery',
         heroTitle: 'Vloam Software Release Hub',
         heroDesc: 'Modern cross-platform desktop applications built for developers, indie hackers, and productivity power-users.',
         clipTagline: 'Keyboard-driven clipboard manager for peak focus',
         clipDesc: 'Never break your typing flow. Full keyboard navigation, Vim-style browsing (j/k), FIFO/LIFO paste queue, and local-first AES-256 encrypted security.',
-        clipF1: '⚡️ Vim & Keyboard Flow',
-        clipF2: '📥 Sequential Paste Queue',
-        clipF3: '🔒 Local-First Privacy',
-        clipF4: '🪶 Lightweight Go + Wails',
+        clipF1: '⚡️ Vim navigation',
+        clipF2: '📥 Paste queue',
+        clipF3: '🔒 Local privacy',
+        clipF4: '🪶 Go + Wails',
         dbTagline: 'Modern & lightweight database management workspace',
         dbDesc: 'Intuitive, agile, and lightning fast. Designed for modern dev workflows with multi-engine support, smart SQL completion, visual schema designer, and instant data export.',
-        dbF1: '🚀 Multi-Engine Database',
-        dbF2: '📊 Visual Schema Manager',
-        dbF3: '⚡️ Sub-millisecond Speed',
-        dbF4: '🛠️ Geek-Centric UX',
-        macBtn: '🍏 macOS Download (.dmg)',
+        dbF1: '🚀 Multiple engines',
+        dbF2: '📊 Schema browser',
+        dbF3: '⚡️ Fast queries',
+        dbF4: '🛠️ Developer tools',
+        editorTagline: 'Lightweight text and code editor',
+        editorDesc: 'Edit SQL, JSON and code in tabs that reopen with your local drafts. Evaluate selected expressions and convert timestamps in batches.',
+        editorF1: '🎨 Syntax highlighting',
+        editorF2: '⌨️ Multiple cursors',
+        editorF3: '🔎 Regex replace',
+        editorF4: '🧩 JSON formatting',
+        macBtn: '🍏 macOS (.dmg)',
         winBtn: '🪟 Windows (.exe)',
         logToggle: '📝 View Release Notes',
         footerClip: 'VloamClip Site',
@@ -777,8 +943,8 @@
     };
 
     let currentLang = 'zh';
-    let clipManifest = null;
-    let dbManifest = null;
+    const products = ['clip', 'db', 'editor'];
+    const manifests = {};
 
     function applyLanguage(lang) {
       currentLang = lang;
@@ -798,46 +964,35 @@
       document.getElementById('i18n-brand-tag').textContent = t.brandTag;
       document.getElementById('i18n-link-clip').textContent = t.linkClip;
       document.getElementById('i18n-link-db').textContent = t.linkDb;
+      document.getElementById('i18n-link-editor').textContent = t.linkEditor;
       document.getElementById('i18n-link-github').textContent = t.linkGithub;
 
       document.getElementById('i18n-hero-badge').textContent = t.heroBadge;
       document.getElementById('i18n-hero-title').textContent = t.heroTitle;
       document.getElementById('i18n-hero-desc').textContent = t.heroDesc;
 
-      // VloamClip
-      document.getElementById('i18n-clip-tagline').textContent = t.clipTagline;
-      document.getElementById('i18n-clip-desc').textContent = t.clipDesc;
-      document.getElementById('i18n-clip-f1').textContent = t.clipF1;
-      document.getElementById('i18n-clip-f2').textContent = t.clipF2;
-      document.getElementById('i18n-clip-f3').textContent = t.clipF3;
-      document.getElementById('i18n-clip-f4').textContent = t.clipF4;
-      document.getElementById('clip-mac-btn').textContent = t.macBtn;
-      document.getElementById('clip-win-btn').textContent = t.winBtn;
-      document.getElementById('clip-log-toggle').textContent = t.logToggle;
-
-      // VloamDB
-      document.getElementById('i18n-db-tagline').textContent = t.dbTagline;
-      document.getElementById('i18n-db-desc').textContent = t.dbDesc;
-      document.getElementById('i18n-db-f1').textContent = t.dbF1;
-      document.getElementById('i18n-db-f2').textContent = t.dbF2;
-      document.getElementById('i18n-db-f3').textContent = t.dbF3;
-      document.getElementById('i18n-db-f4').textContent = t.dbF4;
-      document.getElementById('db-mac-btn').textContent = t.macBtn;
-      document.getElementById('db-win-btn').textContent = t.winBtn;
-      document.getElementById('db-log-toggle').textContent = t.logToggle;
+      for (const id of products) {
+        document.getElementById(`i18n-${id}-tagline`).textContent = t[id + 'Tagline'];
+        document.getElementById(`i18n-${id}-desc`).textContent = t[id + 'Desc'];
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`i18n-${id}-f${i}`).textContent = t[id + 'F' + i];
+        }
+        document.getElementById(id + '-mac-btn').textContent = t.macBtn;
+        document.getElementById(id + '-win-btn').textContent = t.winBtn;
+        document.getElementById(id + '-log-toggle').textContent = t.logToggle;
+        renderChangelog(id);
+      }
 
       // Footer
       document.getElementById('i18n-footer-clip').textContent = t.footerClip;
       document.getElementById('i18n-footer-db').textContent = t.footerDb;
+      document.getElementById('i18n-footer-editor').textContent = t.linkEditor;
       document.getElementById('i18n-footer-github').textContent = t.footerGithub;
       document.getElementById('i18n-footer-copy').textContent = t.footerCopy;
 
       // Switch button styles
       document.getElementById('btn-lang-zh').classList.toggle('active', lang === 'zh');
       document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
-
-      // Update active changelogs
-      renderChangelogs();
 
       // Sync URL query without page reload
       try {
@@ -852,64 +1007,28 @@
       applyLanguage(lang);
     }
 
-    function renderChangelogs() {
-      // Clip changelog
-      if (clipManifest) {
-        const langKey = currentLang === 'zh' ? 'zh-CN' : 'en-US';
-        const log = clipManifest.changelogs?.[langKey] || clipManifest.changelogs?.['en'] || clipManifest.changelog;
-        if (log) {
-          document.getElementById('clip-changelog').textContent = log;
-        }
-      }
-      // DB changelog
-      if (dbManifest) {
-        const langKey = currentLang === 'zh' ? 'zh-CN' : 'en-US';
-        const log = dbManifest.changelogs?.[langKey] || dbManifest.changelogs?.['en'] || dbManifest.changelog;
-        if (log) {
-          document.getElementById('db-changelog').textContent = log;
-        }
-      }
+    function renderChangelog(id) {
+      const manifest = manifests[id];
+      if (!manifest) return;
+      const langKey = currentLang === 'zh' ? 'zh-CN' : 'en-US';
+      const log = manifest.changelogs?.[langKey] || manifest.changelogs?.en || manifest.changelog;
+      if (log) document.getElementById(id + '-changelog').textContent = log;
     }
 
-    // Dynamic Manifest loader
-    async function loadVersionManifests() {
+    async function loadVersionManifest(id) {
       try {
-        const res = await fetch('./clip/version.json?_t=' + Date.now());
-        if (res.ok) {
-          clipManifest = await res.json();
-          if (clipManifest.version) {
-            document.getElementById('clip-ver').textContent = 'v' + clipManifest.version;
-          }
-          if (clipManifest.downloads?.darwin) {
-            document.getElementById('clip-mac-btn').href = clipManifest.downloads.darwin;
-          }
-          if (clipManifest.downloads?.windows) {
-            document.getElementById('clip-win-btn').href = clipManifest.downloads.windows;
-          }
-        }
+        const res = await fetch(`./${id}/version.json?_t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const manifest = await res.json();
+        manifests[id] = manifest;
+        if (manifest.version) document.getElementById(id + '-ver').textContent = 'v' + manifest.version;
+        const { darwin, windows } = manifest.downloads || {};
+        if (darwin) document.getElementById(id + '-mac-btn').href = darwin;
+        if (windows) document.getElementById(id + '-win-btn').href = windows;
+        renderChangelog(id);
       } catch (e) {
-        console.warn('Clip manifest error:', e);
+        console.warn(id + ' manifest error:', e);
       }
-
-      try {
-        const res = await fetch('./db/version.json?_t=' + Date.now());
-        if (res.ok) {
-          dbManifest = await res.json();
-          if (dbManifest.version) {
-            document.getElementById('db-ver').textContent = 'v' + dbManifest.version;
-          }
-          if (dbManifest.downloads?.darwin) {
-            document.getElementById('db-mac-btn').href = dbManifest.downloads.darwin;
-          }
-          if (dbManifest.downloads?.windows) {
-            document.getElementById('db-win-btn').href = dbManifest.downloads.windows;
-          }
-        }
-      } catch (e) {
-        console.warn('DB manifest error:', e);
-      }
-
-      renderChangelogs();
     }
 
     function toggleChangelog(id) {
@@ -945,7 +1064,7 @@
       }
 
       applyLanguage(selected);
-      loadVersionManifests();
+      products.forEach(loadVersionManifest);
     })();
   </script>
 </body>
