@@ -1,17 +1,17 @@
 {
-  "version": "0.1.1",
-  "tag": "v0.1.1",
-  "release_tag": "editor-v0.1.1",
-  "published_at": "2026-12-16T14:39:46Z",
-  "changelog": "- 选中算式后按 ⌥F8 查看结果，按回车替换或按 Shift+回车追加结果。支持多行、多个选区和常用数学函数。\n- 按 ⌥F9 预览并转换北京时间、UTC 和秒、毫秒、微秒、纳秒时间戳，支持按行批量转换。\n- 按 ⇧⌥F9 在光标处插入当前北京时间。也可以在时间转换面板选择格式，按 Shift+回车插入当前时间，支持多光标。\n- 新增使用统计，默认开启，可在「关于与更新」中关闭。应用启动时上报一次，之后每运行一小时上报一次。服务端记录 IP 和归属地。",
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "release_tag": "editor-v0.2.0",
+  "published_at": "2026-12-19T04:53:31Z",
+  "changelog": "- 界面支持简体中文和英文，可跟随系统或手动切换。\n- 查找替换移到编辑区底部。选中文字会高亮相同内容，编号列表回车自动续号，JSON 格式化保留可读的中文。\n- 左右分屏对比文本，突出显示行内改动。按 F7 或 Shift+F7 在差异间跳转，也可忽略空白。\n- 点击状态栏查看文本统计、词频及预计阅读与朗读时间。支持智能清洗、PDF 断行修复、英文大小写转换和提取邮箱、网址与数字。\n- 支持列表交集、并集、双向差集，自然排序、随机排序、反转行序和重复内容统计。\n- 支持 SQL 格式化、多行转 SQL IN、URL 参数解析、正则提取、命名格式转换，以及批量添加前后缀、拆分与合并文本。\n- 标签栏支持滚轮和触控板滚动，可置顶、重命名或恢复已关闭的标签页。支持窗口置顶和跨普通标签页搜索。\n- 隐私标签页不参与会话保存、关闭记录和跨标签搜索。新增本地 AES 加解密和哈希计算面板。\n- macOS 可从 Finder 的「打开方式」打开 .txt 文件。新增意见反馈入口，更新下载优先使用加速地址，保留 GitHub 直连。",
   "changelogs": {
-    "zh-CN": "- 选中算式后按 ⌥F8 查看结果，按回车替换或按 Shift+回车追加结果。支持多行、多个选区和常用数学函数。\n- 按 ⌥F9 预览并转换北京时间、UTC 和秒、毫秒、微秒、纳秒时间戳，支持按行批量转换。\n- 按 ⇧⌥F9 在光标处插入当前北京时间。也可以在时间转换面板选择格式，按 Shift+回车插入当前时间，支持多光标。\n- 新增使用统计，默认开启，可在「关于与更新」中关闭。应用启动时上报一次，之后每运行一小时上报一次。服务端记录 IP 和归属地。",
-    "en-US": "- Press Alt+F8 to preview a calculation, then Enter to replace the expression or Shift+Enter to append the result. Calculate several lines or selections at once using common math functions.\n- Press Alt+F9 to preview and convert Beijing time, UTC and Unix timestamps in seconds, milliseconds, microseconds or nanoseconds. Convert multiple lines in one edit.\n- Press Alt+Shift+F9 to insert the current Beijing time at each cursor. To use another format, select it in the time converter and press Shift+Enter.\n- Usage statistics are on by default. The app reports launches and hourly uptime. The server records the source IP and its approximate location. You can turn reporting off in About & Updates."
+    "zh-CN": "- 界面支持简体中文和英文，可跟随系统或手动切换。\n- 查找替换移到编辑区底部。选中文字会高亮相同内容，编号列表回车自动续号，JSON 格式化保留可读的中文。\n- 左右分屏对比文本，突出显示行内改动。按 F7 或 Shift+F7 在差异间跳转，也可忽略空白。\n- 点击状态栏查看文本统计、词频及预计阅读与朗读时间。支持智能清洗、PDF 断行修复、英文大小写转换和提取邮箱、网址与数字。\n- 支持列表交集、并集、双向差集，自然排序、随机排序、反转行序和重复内容统计。\n- 支持 SQL 格式化、多行转 SQL IN、URL 参数解析、正则提取、命名格式转换，以及批量添加前后缀、拆分与合并文本。\n- 标签栏支持滚轮和触控板滚动，可置顶、重命名或恢复已关闭的标签页。支持窗口置顶和跨普通标签页搜索。\n- 隐私标签页不参与会话保存、关闭记录和跨标签搜索。新增本地 AES 加解密和哈希计算面板。\n- macOS 可从 Finder 的「打开方式」打开 .txt 文件。新增意见反馈入口，更新下载优先使用加速地址，保留 GitHub 直连。",
+    "en-US": "- Follow your system language or switch between English and Simplified Chinese.\n- Find and replace now opens below the editor. Select text to highlight matches, press Enter to continue numbered lists, and format JSON with readable Chinese characters.\n- Compare text side by side with inline highlights. Press F7 or Shift+F7 to move between changes, or ignore whitespace.\n- Click the status bar for word frequency and reading and speaking estimates. Clean up pasted text, repair PDF line breaks, change capitalization, and extract email addresses, links or numbers.\n- Compare two lists, sort lines naturally, shuffle or reverse them, and count duplicate lines.\n- Format SQL, turn lines into an SQL IN clause, parse URL parameters, extract regex matches, and convert naming styles. Add prefixes or suffixes, split text or join lines.\n- Scroll the tab bar with a mouse wheel or trackpad. Pin, rename and reopen tabs, keep the window on top or search across all regular tabs.\n- Private tabs stay out of saved sessions, closed tab history and cross-tab search. Encrypt or decrypt text locally with AES or calculate a hash.\n- Open .txt files from Finder’s Open With menu on macOS and send feedback from the toolbar. Updates now offer an accelerated download with a direct GitHub link as a fallback."
   },
   "downloads": {
-    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.1.1.dmg",
-    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1.dmg",
-    "windows": "https://dl.vloam.com/editor/VloamEditor-0.1.1-amd64-installer.exe",
-    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.1.1/VloamEditor-0.1.1-amd64-installer.exe"
+    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.0.dmg",
+    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.0/VloamEditor-0.2.0.dmg",
+    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.0-amd64-installer.exe",
+    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.0/VloamEditor-0.2.0-amd64-installer.exe"
   }
 }
