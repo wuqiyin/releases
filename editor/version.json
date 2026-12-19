@@ -1,17 +1,17 @@
 {
-  "version": "0.2.0",
-  "tag": "v0.2.0",
-  "release_tag": "editor-v0.2.0",
-  "published_at": "2026-12-19T04:53:31Z",
-  "changelog": "- 界面支持简体中文和英文，可跟随系统或手动切换。\n- 查找替换移到编辑区底部。选中文字会高亮相同内容，编号列表回车自动续号，JSON 格式化保留可读的中文。\n- 左右分屏对比文本，突出显示行内改动。按 F7 或 Shift+F7 在差异间跳转，也可忽略空白。\n- 点击状态栏查看文本统计、词频及预计阅读与朗读时间。支持智能清洗、PDF 断行修复、英文大小写转换和提取邮箱、网址与数字。\n- 支持列表交集、并集、双向差集，自然排序、随机排序、反转行序和重复内容统计。\n- 支持 SQL 格式化、多行转 SQL IN、URL 参数解析、正则提取、命名格式转换，以及批量添加前后缀、拆分与合并文本。\n- 标签栏支持滚轮和触控板滚动，可置顶、重命名或恢复已关闭的标签页。支持窗口置顶和跨普通标签页搜索。\n- 隐私标签页不参与会话保存、关闭记录和跨标签搜索。新增本地 AES 加解密和哈希计算面板。\n- macOS 可从 Finder 的「打开方式」打开 .txt 文件。新增意见反馈入口，更新下载优先使用加速地址，保留 GitHub 直连。",
+  "version": "0.2.1",
+  "tag": "v0.2.1",
+  "release_tag": "editor-v0.2.1",
+  "published_at": "2026-12-19T13:20:12Z",
+  "changelog": "- 文本对比支持左右两侧输入、粘贴和独立撤销，实时显示差异。右侧默认留空，按需载入其他普通标签页的副本。\n- 对比视图默认自动换行，两侧保持逐行对齐。关闭换行后可分别横向滚动，查看一侧长行时另一侧的光标仍然可见。\n- 连按两次 Shift 搜索命令。常用的文本处理工具可以收藏，在「收藏」中快速找到。\n- 支持自定义编辑器快捷键。应用运行时，可用 F2 等全局快捷键唤起窗口或将剪贴板文本放入新草稿。\n- 支持分屏编辑、矩形选择、多光标粘贴、行书签和光标位置导航。\n- 可搜索文件和草稿，从回收站找回草稿，或通过本地历史预览和恢复旧版本。\n- 新增文件编码转换和外部修改检测，可按需开启自动保存到原文件。\n- AES 加解密支持 GCM 和 CBC，可直接替换选区或仅复制结果。支持保存和切换多套配置。",
   "changelogs": {
-    "zh-CN": "- 界面支持简体中文和英文，可跟随系统或手动切换。\n- 查找替换移到编辑区底部。选中文字会高亮相同内容，编号列表回车自动续号，JSON 格式化保留可读的中文。\n- 左右分屏对比文本，突出显示行内改动。按 F7 或 Shift+F7 在差异间跳转，也可忽略空白。\n- 点击状态栏查看文本统计、词频及预计阅读与朗读时间。支持智能清洗、PDF 断行修复、英文大小写转换和提取邮箱、网址与数字。\n- 支持列表交集、并集、双向差集，自然排序、随机排序、反转行序和重复内容统计。\n- 支持 SQL 格式化、多行转 SQL IN、URL 参数解析、正则提取、命名格式转换，以及批量添加前后缀、拆分与合并文本。\n- 标签栏支持滚轮和触控板滚动，可置顶、重命名或恢复已关闭的标签页。支持窗口置顶和跨普通标签页搜索。\n- 隐私标签页不参与会话保存、关闭记录和跨标签搜索。新增本地 AES 加解密和哈希计算面板。\n- macOS 可从 Finder 的「打开方式」打开 .txt 文件。新增意见反馈入口，更新下载优先使用加速地址，保留 GitHub 直连。",
-    "en-US": "- Follow your system language or switch between English and Simplified Chinese.\n- Find and replace now opens below the editor. Select text to highlight matches, press Enter to continue numbered lists, and format JSON with readable Chinese characters.\n- Compare text side by side with inline highlights. Press F7 or Shift+F7 to move between changes, or ignore whitespace.\n- Click the status bar for word frequency and reading and speaking estimates. Clean up pasted text, repair PDF line breaks, change capitalization, and extract email addresses, links or numbers.\n- Compare two lists, sort lines naturally, shuffle or reverse them, and count duplicate lines.\n- Format SQL, turn lines into an SQL IN clause, parse URL parameters, extract regex matches, and convert naming styles. Add prefixes or suffixes, split text or join lines.\n- Scroll the tab bar with a mouse wheel or trackpad. Pin, rename and reopen tabs, keep the window on top or search across all regular tabs.\n- Private tabs stay out of saved sessions, closed tab history and cross-tab search. Encrypt or decrypt text locally with AES or calculate a hash.\n- Open .txt files from Finder’s Open With menu on macOS and send feedback from the toolbar. Updates now offer an accelerated download with a direct GitHub link as a fallback."
+    "zh-CN": "- 文本对比支持左右两侧输入、粘贴和独立撤销，实时显示差异。右侧默认留空，按需载入其他普通标签页的副本。\n- 对比视图默认自动换行，两侧保持逐行对齐。关闭换行后可分别横向滚动，查看一侧长行时另一侧的光标仍然可见。\n- 连按两次 Shift 搜索命令。常用的文本处理工具可以收藏，在「收藏」中快速找到。\n- 支持自定义编辑器快捷键。应用运行时，可用 F2 等全局快捷键唤起窗口或将剪贴板文本放入新草稿。\n- 支持分屏编辑、矩形选择、多光标粘贴、行书签和光标位置导航。\n- 可搜索文件和草稿，从回收站找回草稿，或通过本地历史预览和恢复旧版本。\n- 新增文件编码转换和外部修改检测，可按需开启自动保存到原文件。\n- AES 加解密支持 GCM 和 CBC，可直接替换选区或仅复制结果。支持保存和切换多套配置。",
+    "en-US": "- Type or paste into either side of a live text comparison, with separate undo histories. The right side starts empty. Load a copy of another regular tab when needed.\n- Text comparisons wrap long lines by default and keep matching rows aligned. With wrapping off, each side scrolls horizontally on its own.\n- Press Shift twice to search for commands. Star frequently used text tools to find them under Favorites.\n- Customize editor shortcuts. While the app is running, use a global shortcut such as F2 to bring the window forward or open clipboard text in a new draft.\n- Edit in split view, select rectangular blocks, paste at multiple cursors, bookmark lines and jump back to recent cursor positions.\n- Search files and drafts, recover discarded drafts from the trash, and preview or restore earlier versions from local history.\n- Convert file encodings, detect external changes and optionally save edits automatically to the original file.\n- Use AES-GCM or AES-CBC, replace the selection or just copy the result, and switch between saved profiles."
   },
   "downloads": {
-    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.0.dmg",
-    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.0/VloamEditor-0.2.0.dmg",
-    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.0-amd64-installer.exe",
-    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.0/VloamEditor-0.2.0-amd64-installer.exe"
+    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.1.dmg",
+    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.1/VloamEditor-0.2.1.dmg",
+    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.1-amd64-installer.exe",
+    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.1/VloamEditor-0.2.1-amd64-installer.exe"
   }
 }
