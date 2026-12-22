@@ -1,17 +1,17 @@
 {
-  "version": "0.2.1",
-  "tag": "v0.2.1",
-  "release_tag": "editor-v0.2.1",
-  "published_at": "2026-12-19T13:20:12Z",
-  "changelog": "- 文本对比支持左右两侧输入、粘贴和独立撤销，实时显示差异。右侧默认留空，按需载入其他普通标签页的副本。\n- 对比视图默认自动换行，两侧保持逐行对齐。关闭换行后可分别横向滚动，查看一侧长行时另一侧的光标仍然可见。\n- 连按两次 Shift 搜索命令。常用的文本处理工具可以收藏，在「收藏」中快速找到。\n- 支持自定义编辑器快捷键。应用运行时，可用 F2 等全局快捷键唤起窗口或将剪贴板文本放入新草稿。\n- 支持分屏编辑、矩形选择、多光标粘贴、行书签和光标位置导航。\n- 可搜索文件和草稿，从回收站找回草稿，或通过本地历史预览和恢复旧版本。\n- 新增文件编码转换和外部修改检测，可按需开启自动保存到原文件。\n- AES 加解密支持 GCM 和 CBC，可直接替换选区或仅复制结果。支持保存和切换多套配置。",
+  "version": "0.2.2",
+  "tag": "v0.2.2",
+  "release_tag": "editor-v0.2.2",
+  "published_at": "2026-12-22T14:56:52Z",
+  "changelog": "- 修复使用拼音输入法时组词可能被打断、中文前多出空格的问题。保留手动输入的空格和缩进。",
   "changelogs": {
-    "zh-CN": "- 文本对比支持左右两侧输入、粘贴和独立撤销，实时显示差异。右侧默认留空，按需载入其他普通标签页的副本。\n- 对比视图默认自动换行，两侧保持逐行对齐。关闭换行后可分别横向滚动，查看一侧长行时另一侧的光标仍然可见。\n- 连按两次 Shift 搜索命令。常用的文本处理工具可以收藏，在「收藏」中快速找到。\n- 支持自定义编辑器快捷键。应用运行时，可用 F2 等全局快捷键唤起窗口或将剪贴板文本放入新草稿。\n- 支持分屏编辑、矩形选择、多光标粘贴、行书签和光标位置导航。\n- 可搜索文件和草稿，从回收站找回草稿，或通过本地历史预览和恢复旧版本。\n- 新增文件编码转换和外部修改检测，可按需开启自动保存到原文件。\n- AES 加解密支持 GCM 和 CBC，可直接替换选区或仅复制结果。支持保存和切换多套配置。",
-    "en-US": "- Type or paste into either side of a live text comparison, with separate undo histories. The right side starts empty. Load a copy of another regular tab when needed.\n- Text comparisons wrap long lines by default and keep matching rows aligned. With wrapping off, each side scrolls horizontally on its own.\n- Press Shift twice to search for commands. Star frequently used text tools to find them under Favorites.\n- Customize editor shortcuts. While the app is running, use a global shortcut such as F2 to bring the window forward or open clipboard text in a new draft.\n- Edit in split view, select rectangular blocks, paste at multiple cursors, bookmark lines and jump back to recent cursor positions.\n- Search files and drafts, recover discarded drafts from the trash, and preview or restore earlier versions from local history.\n- Convert file encodings, detect external changes and optionally save edits automatically to the original file.\n- Use AES-GCM or AES-CBC, replace the selection or just copy the result, and switch between saved profiles."
+    "zh-CN": "- 修复使用拼音输入法时组词可能被打断、中文前多出空格的问题。保留手动输入的空格和缩进。",
+    "en-US": "- Fixed an issue that could interrupt Pinyin input and add an extra space before Chinese text. Spaces and indentation you type are preserved."
   },
   "downloads": {
-    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.1.dmg",
-    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.1/VloamEditor-0.2.1.dmg",
-    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.1-amd64-installer.exe",
-    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.1/VloamEditor-0.2.1-amd64-installer.exe"
+    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.2.dmg",
+    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.2/VloamEditor-0.2.2.dmg",
+    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.2-amd64-installer.exe",
+    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.2/VloamEditor-0.2.2-amd64-installer.exe"
   }
 }
