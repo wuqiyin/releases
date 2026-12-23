@@ -1,17 +1,17 @@
 {
-  "version": "0.2.2",
-  "tag": "v0.2.2",
-  "release_tag": "editor-v0.2.2",
-  "published_at": "2026-12-22T14:56:52Z",
-  "changelog": "- 修复使用拼音输入法时组词可能被打断、中文前多出空格的问题。保留手动输入的空格和缩进。",
+  "version": "0.2.3",
+  "tag": "v0.2.3",
+  "release_tag": "editor-v0.2.3",
+  "published_at": "2026-12-23T06:11:59Z",
+  "changelog": "- 修复粘贴带转义引号的 JSON 后无法识别和格式化的问题。现在可用快捷键或「JSON 格式化」直接整理这类内容，网址中的参数分隔符也会还原为 `&`。",
   "changelogs": {
-    "zh-CN": "- 修复使用拼音输入法时组词可能被打断、中文前多出空格的问题。保留手动输入的空格和缩进。",
-    "en-US": "- Fixed an issue that could interrupt Pinyin input and add an extra space before Chinese text. Spaces and indentation you type are preserved."
+    "zh-CN": "- 修复粘贴带转义引号的 JSON 后无法识别和格式化的问题。现在可用快捷键或「JSON 格式化」直接整理这类内容，网址中的参数分隔符也会还原为 `&`。",
+    "en-US": "- Fixed an issue that prevented the editor from recognizing and formatting pasted JSON with escaped quotes. Both the keyboard shortcut and Format JSON now handle these snippets and restore `&` between URL parameters."
   },
   "downloads": {
-    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.2.dmg",
-    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.2/VloamEditor-0.2.2.dmg",
-    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.2-amd64-installer.exe",
-    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.2/VloamEditor-0.2.2-amd64-installer.exe"
+    "darwin": "https://dl.vloam.com/editor/VloamEditor-0.2.3.dmg",
+    "darwin_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.3/VloamEditor-0.2.3.dmg",
+    "windows": "https://dl.vloam.com/editor/VloamEditor-0.2.3-amd64-installer.exe",
+    "windows_direct": "https://github.com/wuqiyin/releases/releases/download/editor-v0.2.3/VloamEditor-0.2.3-amd64-installer.exe"
   }
 }
